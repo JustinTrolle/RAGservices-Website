@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Free Quote &mdash; Rent a Grandson</title>
+<meta name="description" content="Tell us a little about the job and we will get back to you with a fair price. No pressure, and no charge to ask.">
+
+<link rel="icon" href="assets/img/logo-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-green.png" alt="">
+      <span class="brand-text">Rent a Grandson</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="services.html">What We Can Do</a>
+      <a href="tips.html">Tips &amp; Tricks</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a class="btn btn-primary active" href="quote.html">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow on-dark">Landscaping &middot; Yard Work &middot; Odd Jobs</p>
+      <h1>Get a free quote</h1>
+      <p>Tell us a little about the job and we&rsquo;ll get back to you with a fair price. No pressure, and no charge to ask.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="with-aside">
+
+        <div>
+          <!-- ===== THE FORM ===== -->
+          <form id="quoteForm" novalidate>
+
+            <div class="callout callout-tan">
+              <p>
+                Fields marked <span class="req" aria-hidden="true">*</span> help us give you an
+                accurate quote. The rest just helps us help you faster.
+              </p>
+            </div>
+
+            <!-- Live status / error messages -->
+            <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+            <!-- ===== CONTACT ===== -->
+            <section class="form-section">
+              <h2>Your contact info</h2>
+              <p class="sub">So we know who to reach and how.</p>
+
+              <div class="field">
+                <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" autocomplete="email">
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="preferredContact">Preferred way to reach you</label>
+                  <select id="preferredContact" name="preferredContact">
+                    <option value="">No preference</option>
+                    <option>Phone call</option>
+                    <option>Text message</option>
+                    <option>Email</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bestTime">Best time to reach you</label>
+                  <input type="text" id="bestTime" name="bestTime" placeholder="e.g. weekday mornings">
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== LOCATION ===== -->
+            <section class="form-section">
+              <h2>Where&rsquo;s the job?</h2>
+              <p class="sub">The address where the work will happen.</p>
+
+              <div class="callout callout-tan">
+                <p>
+                  Rather not share your exact location for security reasons? No problem &mdash;
+                  just leave out the street number. The street and city are enough for us to
+                  get you a quote.
+                </p>
+              </div>
+
+              <div class="field">
+                <label for="street">Street address <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="street" name="street" autocomplete="street-address" required>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="city">City <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="city" name="city" autocomplete="address-level2" required>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field narrow-sm">
+                  <label for="state">State</label>
+                  <input type="text" id="state" name="state" autocomplete="address-level1" placeholder="CO">
+                </div>
+                <div class="field narrow-md">
+                  <label for="zip">ZIP <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== THE JOB ===== -->
+            <section class="form-section">
+              <h2>About the job</h2>
+              <p class="sub">The more you tell us, the better the quote.</p>
+
+              <div class="field">
+                <label for="serviceType">What kind of work do you need? <span class="req" aria-hidden="true">*</span></label>
+                <select id="serviceType" name="serviceType" required>
+                  <option value="">Select a service&hellip;</option>
+                  <option>Mowing</option>
+                  <option>Yard cleanup / leaf removal</option>
+                  <option>Weeding &amp; bed maintenance</option>
+                  <option>Trimming &amp; pruning</option>
+                  <option>Mulching / planting</option>
+                  <option>Gutter cleaning</option>
+                  <option>Hauling / junk removal</option>
+                  <option>Light repairs / odd jobs</option>
+                  <option>Snow removal</option>
+                  <option>Other or job combination (describe below)</option>
+                </select>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="yardSize">Property / yard size</label>
+                  <select id="yardSize" name="yardSize">
+                    <option value="">Not sure</option>
+                    <option>Small (city lot / townhome)</option>
+                    <option>Medium (standard suburban yard)</option>
+                    <option>Large (half acre+)</option>
+                    <option>Very large (acre+)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="timeline">How soon do you need it done? <span class="req" aria-hidden="true">*</span></label>
+                  <select id="timeline" name="timeline" required>
+                    <option value="">Select&hellip;</option>
+                    <option>As soon as possible</option>
+                    <option>This week</option>
+                    <option>Within two weeks</option>
+                    <option>This month</option>
+                    <option>Just planning ahead / flexible</option>
+                    <option>Recurring / ongoing service</option>
+                  </select>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="yardDetails">Anything about the yard we should know?</label>
+                <input type="text" id="yardDetails" name="yardDetails"
+                       placeholder="e.g. steep slope, dog in the yard, locked gate, overgrown">
+              </div>
+
+              <div class="field">
+                <label for="jobDescription">Describe the job <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="jobDescription" name="jobDescription" required
+                          placeholder="Tell us what you&rsquo;re hoping to get done."></textarea>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <!-- ===== PHOTOS ===== -->
+            <section class="form-section">
+              <h2>Add photos</h2>
+              <p class="sub">A few pictures help us quote accurately without a visit. Snap them right from your phone.</p>
+
+              <div class="drop" id="dropZone" role="button" tabindex="0"
+                   aria-describedby="drop-hint" aria-label="Add photos">
+                <strong>Tap or click to add photos</strong>
+                <span id="drop-hint">From your camera or your computer &mdash; JPG or PNG, up to 10 photos</span>
+              </div>
+
+              <input class="file-input" type="file" id="fileInput" accept="image/*" multiple capture="environment">
+              <div class="thumbs" id="thumbs"></div>
+            </section>
+
+            <!-- ===== REFERRAL ===== -->
+            <section class="form-section">
+              <h2>One last thing</h2>
+              <p class="sub">Optional &mdash; but we&rsquo;d love to know.</p>
+
+              <div class="field">
+                <label for="referral">How did you hear about us?</label>
+                <select id="referral" name="referral">
+                  <option value="">Select&hellip;</option>
+                  <option>A neighbor / friend</option>
+                  <option>Flyer or door hanger</option>
+                  <option>Drove by / saw us working</option>
+                  <option>Online search</option>
+                  <option>Social media</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </section>
+
+            <!-- ===== OFFICE USE ONLY ===== -->
+            <details class="office">
+              <summary>Office use only</summary>
+              <div class="field" style="margin-top:16px;">
+                <label for="preparedBy">Prepared by (contractor name)</label>
+                <input type="text" id="preparedBy" name="preparedBy" placeholder="Leave blank if completed by the client">
+                <p class="hint">If a team member filled this out on a client&rsquo;s behalf, enter your name here.</p>
+              </div>
+            </details>
+
+            <!-- Honeypot: hidden from people, catches spam bots -->
+            <div class="hp" aria-hidden="true">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%; padding:15px 30px; font-size:16px;">
+              Send my free quote request
+            </button>
+
+            <p style="font-size:14px; color:var(--rag-gray); margin:16px 0 0;">
+              We use your details to get back to you about this job and nothing else.
+              No card or payment information is ever collected on this site.
+            </p>
+
+          </form>
+
+          <!-- ===== SUCCESS PANEL (replaces the form once sent) ===== -->
+          <div class="success-panel" id="successPanel" hidden tabindex="-1">
+            <div class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h2>Thanks &mdash; we&rsquo;ve got it!</h2>
+            <p>
+              Your request is in. A friendly face from Rent a Grandson will reach out soon
+              with your free quote. Talk to you shortly!
+            </p>
+            <div class="btn-row" style="justify-content:center;">
+              <a class="btn btn-outline" href="index.html">Back to the homepage</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="aside-card">
+          <h3>Rather just call?</h3>
+          <p>That works too. We&rsquo;re happy to talk it through.</p>
+          <ul>
+            <!-- EDIT: phone number -->
+            <li><a href="tel:+17193676637">(719) 367-6637</a></li>
+            <li><a href="mailto:contact.ragbusiness@gmail.com">contact.ragbusiness@gmail.com</a></li>
+          </ul>
+
+          <h3 style="margin-top:24px;">What happens next</h3>
+          <ul>
+            <li>We read your request the same day.</li>
+            <li>We come back with a free estimate and a straight price.</li>
+            <li>If it works for you, we get you on the calendar.</li>
+            <li>You pay when the job is done &mdash; cash, check, or a payment link.</li>
+          </ul>
+
+          <div class="callout callout-tan" style="margin:20px 0 0;">
+            <p style="font-size:14.5px;">
+              <strong>No payment details here.</strong>
+              We never ask for card numbers on this website.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/img/logo-reverse.png" alt="Rent a Grandson">
+        <p>Yard work, odd jobs, done right. Locally owned and glad to help.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">What We Can Do</a></li>
+          <li><a href="tips.html">Tips &amp; Tricks</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="quote.html">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <!-- EDIT: phone number -->
+          <li><a href="tel:+17193676637">(719) 367-6637</a></li>
+          <li><a href="mailto:contact.ragbusiness@gmail.com">contact.ragbusiness@gmail.com</a></li>
+          <!-- EDIT: service area -->
+          <li>Serving the local area</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span class="js-year">2026</span> Rent a Grandson. All rights reserved.</span>
+      <span>Free estimates &middot; Same-week service</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/quote.js"></script>
+</body>
+</html>
