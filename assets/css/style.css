@@ -181,10 +181,10 @@ img { max-width: 100%; display: block; }
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../img/hero-yard.jpg");
+  background-image: url("../img/photos/hero-home.jpg");
   background-size: cover;
-  background-position: center 60%;
-  opacity: 0.30;
+  background-position: center 55%;
+  opacity: 0.45;
 }
 .hero::after {
   content: "";
@@ -323,12 +323,87 @@ img { max-width: 100%; display: block; }
 .stars { color: var(--rag-moss); letter-spacing: 2px; margin-bottom: 12px; font-size: 15px; }
 
 /* ---------- CTA band ---------- */
-.cta-band { background: var(--rag-forest); color: var(--rag-white); padding: var(--space-2xl) 0; }
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--rag-forest);
+  color: var(--rag-white);
+  padding: var(--space-2xl) 0;
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/photos/cta-band.jpg");
+  background-size: cover;
+  background-position: center 45%;
+  opacity: 0.42;
+}
+.cta-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(26,46,32,0.93) 0%, rgba(44,74,51,0.82) 55%, rgba(44,74,51,0.62) 100%);
+}
+.cta-band > .container { position: relative; z-index: 2; }
 .cta-band h2 { color: var(--rag-white); }
-.cta-band p { color: rgba(255,255,255,0.86); }
+.cta-band p { color: rgba(255,255,255,0.90); }
 .cta-inner { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; justify-content: space-between; }
 .cta-inner > div { flex: 1 1 380px; }
 .cta-inner p:last-child { margin-bottom: 0; }
+
+/* ---------- Photos ---------- */
+
+/* Full-bleed photo at the top of a card. The card loses its padding and
+   an inner .card-body carries it instead, so the image meets the edges. */
+.card.has-photo { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.card.has-photo .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.card.has-photo .card-body > *:last-child { margin-bottom: 0; }
+.card-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* Same treatment for the tip cards */
+.tip.has-photo { padding: 0; overflow: hidden; }
+.tip.has-photo .tip-body { padding: 26px; }
+.tip-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content image sitting beside a block of text */
+.split-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: var(--space-lg);
+}
+
+/* Wide banner above a section */
+.banner-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 560px) {
+  .banner-photo { aspect-ratio: 16 / 9; }
+}
 
 /* ---------- Forms ---------- */
 .form-card {
