@@ -37,13 +37,13 @@ Search the files for `EDIT:` to find each one.
 
 | What | Where | Currently |
 |---|---|---|
-| **Phone number** | All 5 pages (footer + sidebars) | `(555) 123-4567` placeholder |
-| **Service area** | All 5 page footers | "Serving the local area" |
-| **Pricing ranges** | `services.html` | Starting estimates — confirm against what you actually charge |
-| **Testimonials** | `testimonials.html` | Honest "still collecting" note |
+| **Phone number** | All 5 pages (footer + sidebars) | Done: (719) 367-6637 |
+| **Service area** | All 5 page footers | Done: "Serving Colorado Springs and nearby" |
+| **Pricing ranges** | `services.html` | Done: confirmed December 2026 |
+| **Testimonials** | `testimonials.html` | One real quote, plus the "still collecting" note |
 
 To change the phone number everywhere at once, find-and-replace both
-`(555) 123-4567` and `tel:+15551234567`.
+`(719) 367-6637` and `tel:+17193676637`.
 
 ### About the testimonials page
 
