@@ -14,8 +14,8 @@
    table, not this key being secret. The anon role should be
    allowed to INSERT into rag_jobs and nothing else.
    ------------------------------------------------------------ */
-var SUPA_URL = "https://vzwpdsnxstazpfukdbak.supabase.co";
-var SUPA_KEY = "sb_publishable_boHol6--f9_CgCSq1jyaSg_OuI42zyv";
+var SUPA_URL = "https://nyhyczqmmwrjuzbdeaqr.supabase.co";
+var SUPA_KEY = "sb_publishable_VR88qFHyBvYF-ISr5k5Hqg_1nvdaJx4";
 
 var PHOTO_BUCKET = "rag-photos";
 var JOBS_TABLE   = "rag_jobs";
