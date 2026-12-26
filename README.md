@@ -24,7 +24,7 @@ yard-cleanup.html     Yard cleanup & leaf removal, for local search
 gutter-cleaning.html  Gutter cleaning, for local search
 lawn-mowing.html      Lawn mowing, for local search
 before-after.html     Before & After, photos of real jobs
-tips.html             Tips & Tricks — seasonal yard advice
+tips.html             Removed page; only forwards old links to services.html
 testimonials.html     Client Testimonials
 quote.html            Get a Quote — the only page that sends data in
 
@@ -114,7 +114,6 @@ the domain's DNS at GitHub.
 Everything is plain HTML — open a file in any text editor and change the words.
 
 - **Colors and fonts:** the `:root` block at the top of `assets/css/style.css`.
-- **Adding a tip:** copy an `<article class="tip">` block in `tips.html`, change the text.
 - **Adding a service:** copy a `<div class="card card-featured">` block in `services.html`.
 - **Adding a testimonial:** use the template comment in `testimonials.html`.
 
