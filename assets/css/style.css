@@ -453,7 +453,8 @@ img { max-width: 100%; display: block; }
 .job-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
 .job-pair figure { margin: 0; position: relative; }
 .job-pair img { width: 100%; height: auto; border-radius: 12px; }
-.job-pair figcaption {
+.job-pair figcaption,
+.photo-tag {
   position: absolute;
   left: 12px;
   top: 12px;
@@ -464,6 +465,9 @@ img { max-width: 100%; display: block; }
   font-size: 15px;
   font-weight: 600;
 }
+/* One card photo split down the middle: before on the left, after on the right */
+.card-split { position: relative; }
+.photo-tag-after { left: calc(50% + 12px); }
 @media (max-width: 560px) {
   .job-pair { grid-template-columns: 1fr; }
 }
