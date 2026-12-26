@@ -702,7 +702,7 @@ img { max-width: 100%; display: block; }
   .aside-card { position: static; }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 960px) {
   .nav-toggle { display: block; }
   .site-nav {
     display: none;
