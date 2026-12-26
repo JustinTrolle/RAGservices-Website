@@ -447,6 +447,27 @@ img { max-width: 100%; display: block; }
   .banner-photo { aspect-ratio: 16 / 9; }
 }
 
+/* Before and after photos of one job, side by side (stacked on phones) */
+.job { scroll-margin-top: 96px; }
+.job + .job { margin-top: var(--space-xl); }
+.job-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.job-pair figure { margin: 0; position: relative; }
+.job-pair img { width: 100%; height: auto; border-radius: 12px; }
+.job-pair figcaption {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--rag-pine);
+  color: var(--rag-white);
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .job-pair { grid-template-columns: 1fr; }
+}
+
 /* ---------- Forms ---------- */
 .form-card {
   background: var(--rag-white);
