@@ -1,6 +1,6 @@
 # Rent a Grandson — Website
 
-The public website for Rent a Grandson LLC. Five plain HTML pages, no build step,
+The public website for Rent a Grandson LLC. Seven plain HTML pages, no build step,
 no framework. Open any file in a browser and it works.
 
 This is **Layer 1** of the plan in `RAG_Website_Plan.docx`: the public site plus the
@@ -19,9 +19,14 @@ upload, invoices, dashboard) comes later and reads the same data this form write
 ```
 index.html            Homepage
 services.html         What We Can Do — services + rough pricing
+junk-removal.html     Junk removal & hauling, for local search
+yard-cleanup.html     Yard cleanup & leaf removal, for local search
 tips.html             Tips & Tricks — seasonal yard advice
 testimonials.html     Client Testimonials
 quote.html            Get a Quote — the only page that sends data in
+
+sitemap.xml           Page list for Google; add new pages here
+robots.txt            Points search engines at the sitemap
 
 assets/css/style.css  All styling, brand colors as CSS variables at the top
 assets/js/main.js     Mobile menu and footer year — runs on every page
