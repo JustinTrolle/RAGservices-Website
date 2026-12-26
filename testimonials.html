@@ -73,9 +73,7 @@
 
            1. Ask the customer if you can use their words on the site.
            2. Copy ONE .quote-card block from the template below.
-           3. Paste it inside <div class="grid grid-2"> further down.
-           4. Delete the "still collecting" block once you have two
-              or three real ones up.
+           3. Paste it after the last .quote-card further down.
 
            Only post quotes people actually gave you, and only with
            their permission. A short honest line from a real neighbor
@@ -97,7 +95,7 @@
            ---- to here ----
            ============================================================ -->
 
-      <div class="grid grid-2">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr));">
 
         <!-- Real testimonials go here. Paste copies of the template above. -->
         <div class="quote-card">
@@ -115,26 +113,33 @@
           </p>
         </div>
 
+        <div style="display:grid; gap:24px;">
+        <div class="quote-card">
+          <blockquote>
+            Ben and Alan are great! They did some junk removal for me and were very
+            responsive and quick!
+          </blockquote>
+          <p class="quote-attrib">
+            <strong>Breckyn T.</strong>
+            Junk removal &middot; Google review
+          </p>
+        </div>
+
+        <div class="quote-card">
+          <blockquote>
+            Great work and very reasonable prices
+          </blockquote>
+          <p class="quote-attrib">
+            <strong>Izaiah P.</strong>
+            Google review
+          </p>
+        </div>
+        </div>
+
       </div>
 
-      <!-- ============================================================
-           STILL COLLECTING - delete this whole block once you have
-           two or three real testimonials posted above.
-           ============================================================ -->
-      <div class="card card-featured" style="max-width:720px; margin-top:24px;">
-        <h3>We&rsquo;re just getting this page started</h3>
-        <p>
-          We&rsquo;d rather show you a few real words from real neighbors than fill this page
-          with things nobody said. We&rsquo;re asking the folks we&rsquo;ve worked for, and their
-          notes will go up here as they come in.
-        </p>
-        <p>
-          In the meantime, the offer stands: tell us what needs doing and we&rsquo;ll give you
-          a free estimate. If we do right by you, we&rsquo;d be grateful for a few words afterward.
-        </p>
-        <div class="btn-row" style="margin-top:20px;">
-          <a class="btn btn-primary" href="quote.html">Get a free estimate</a>
-        </div>
+      <div class="btn-row" style="margin-top:28px;">
+        <a class="btn btn-primary" href="quote.html">Get a free estimate</a>
       </div>
 
       <!-- ============================================================
@@ -149,7 +154,17 @@
         </p>
       </div>
 
-      <div class="grid grid-2">
+      <div class="grid grid-3">
+        <div class="card card-featured">
+          <h3>Review us on Google</h3>
+          <p>
+            An honest review helps other neighbors in Colorado Springs find us and know what to expect.
+          </p>
+          <div class="btn-row" style="margin-top:16px;">
+            <a class="btn btn-primary" href="https://www.google.com/maps?cid=10854957968545615517">Review us on Google</a>
+          </div>
+        </div>
+
         <div class="card">
           <h3>Send us a note</h3>
           <p>
