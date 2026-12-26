@@ -28,9 +28,10 @@
 
 
 <link rel="icon" href="assets/img/logo-green.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/photos/hero-home-800.webp" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/photos/hero-home-1600.webp" media="(min-width: 900px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bitter.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-sans-3.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {
@@ -108,7 +109,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo-green.png" alt="">
+      <img src="assets/img/logo-green.webp" alt="" width="240" height="132">
       <span class="brand-text">Rent a Grandson</span>
     </a>
 
@@ -276,7 +277,9 @@
 
         <div>
           <img class="split-photo"
-               src="assets/img/photos/why-neighbors.jpg"
+               src="assets/img/photos/why-neighbors.webp"
+             srcset="assets/img/photos/why-neighbors-640.webp 640w, assets/img/photos/why-neighbors.webp 1000w"
+             sizes="(min-width: 900px) 540px, 92vw"
                alt="Two Rent a Grandson crew members in RAG sweatshirts, rakes in hand, in a leaf-covered backyard"
                width="1000" height="747" loading="lazy">
 
@@ -315,7 +318,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <img src="assets/img/logo-reverse.png" alt="Rent a Grandson">
+        <img src="assets/img/logo-reverse.webp" alt="Rent a Grandson" width="240" height="132" loading="lazy">
         <p>Yard work, odd jobs, done right. Locally owned and glad to help.</p>
       </div>
 
