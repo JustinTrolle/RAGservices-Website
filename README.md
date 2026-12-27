@@ -30,6 +30,8 @@ tips.html             Removed page; only forwards old links to services.html
 testimonials.html     Client Testimonials
 quote.html            Get a Quote — the only page that sends data in
 
+team.html             Shortcut at ragservices.us/team; keep it out of the menus and sitemap
+
 sitemap.xml           Page list for Google; add new pages here
 robots.txt            Points search engines at the sitemap
 
