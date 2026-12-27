@@ -1,6 +1,6 @@
 # Rent a Grandson — Website
 
-The public website for Rent a Grandson LLC. Ten plain HTML pages, no build step,
+The public website for Rent a Grandson LLC. Twelve plain HTML pages, no build step,
 no framework. Open any file in a browser and it works.
 
 This is **Layer 1** of the plan in `RAG_Website_Plan.docx`: the public site plus the
@@ -23,6 +23,8 @@ junk-removal.html     Junk removal & hauling, for local search
 yard-cleanup.html     Yard cleanup & leaf removal, for local search
 gutter-cleaning.html  Gutter cleaning, for local search
 lawn-mowing.html      Lawn mowing, for local search
+garden-beds.html      Mulch & garden beds, for local search
+odd-jobs.html         Odd jobs & household help, for local search
 before-after.html     Before & After, photos of real jobs
 tips.html             Removed page; only forwards old links to services.html
 testimonials.html     Client Testimonials
