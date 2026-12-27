@@ -67,6 +67,24 @@ var PHOTO_TIMEOUT_MS = 45000;
     el.addEventListener("change", syncContact);
   });
 
+  /* ---------------- "Other" service ---------------- */
+
+  var other = form.elements.otherService;
+
+  function syncOther() {
+    var picked = form.elements.serviceType.value === "Other";
+    other.required = picked;
+    document.getElementById("otherField").hidden = !picked;
+    if (!picked) setError(other, "");
+  }
+
+  Array.prototype.forEach.call(form.elements.serviceType, function (el) {
+    el.addEventListener("change", function () {
+      syncOther();
+      if (!other.closest("[hidden]")) other.focus();
+    });
+  });
+
   /* ---------------- arriving from a service page ---------------- */
 
   // quote.html?service=gutters picks that service for the customer
@@ -90,7 +108,7 @@ var PHOTO_TIMEOUT_MS = 45000;
     more.open = true;
     more.querySelector("summary .optional").hidden = true;
     document.getElementById("teamLink").hidden = true;
-    ["street", "city", "timeline"].forEach(function (name) {
+    ["city", "timeline"].forEach(function (name) {
       form.elements[name].required = true;
     });
   }
@@ -256,6 +274,8 @@ var PHOTO_TIMEOUT_MS = 45000;
   var MESSAGES = {
     serviceType:    "Pick the closest one. We can sort out the rest later.",
     jobDescription: "Tell us a little about the job so we can price it.",
+    otherService:   "Tell us what you need done.",
+    street:         "We need the street so we can price the job.",
     zip:            "We need the ZIP code to know where the job is.",
     name:           "Who should we ask for?",
     phone:          "We need a number to reach you, or pick Email above.",
@@ -302,6 +322,7 @@ var PHOTO_TIMEOUT_MS = 45000;
   });
 
   syncContact();
+  syncOther();
 
   function validate() {
     var firstBad = null;
@@ -373,7 +394,7 @@ var PHOTO_TIMEOUT_MS = 45000;
       city:              values.city || cityFromZip(values.zip),
       state:             /^8[01]/.test(values.zip) ? "CO" : null,
       zip:               values.zip || null,
-      service_type:      values.serviceType || null,
+      service_type:      (values.serviceType === "Other" ? values.otherService : values.serviceType) || null,
       yard_size:         values.yardSize || null,
       timeline:          values.timeline || null,
       yard_details:      values.yardDetails || null,

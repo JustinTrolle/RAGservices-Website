@@ -71,8 +71,9 @@ price list you've approved. Read them over and adjust before the site goes publi
 
 ## How the quote form works
 
-Customers answer five short questions (service, a sentence about the job, ZIP, name, and a
-phone number or email). Everything else is optional, under "Add more details". Fewer
+Customers answer six short questions (service, a sentence about the job, street address, ZIP,
+name, and a phone number or email). Picking "Other" opens a box, and what they type there is
+saved as the service. Everything else is optional, under "Add more details". Fewer
 questions means more finished requests, so think twice before making another one required.
 
 - `quote.html?team` opens the full form for staff, with the "Prepared by" box.

@@ -71,7 +71,7 @@
 
         <div>
           <!-- ===== THE FORM =====
-               Customers see five short questions. Everything else is optional and tucked
+               Customers see six short questions. Everything else is optional and tucked
                under "Add more details". Staff use quote.html?team, which opens the full form
                with the "Prepared by" box. -->
           <p class="call-strip">
@@ -99,10 +99,17 @@
                 <label class="chip"><input type="radio" name="serviceType" value="Hauling / junk removal"><span>Hauling / junk</span></label>
                 <label class="chip"><input type="radio" name="serviceType" value="Light repairs / odd jobs"><span>Repairs / odd jobs</span></label>
                 <label class="chip"><input type="radio" name="serviceType" value="Snow removal"><span>Snow removal</span></label>
-                <label class="chip"><input type="radio" name="serviceType" value="Other or job combination (describe below)"><span>Something else, or a mix</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Other"><span>Other</span></label>
               </div>
               <p class="field-error" id="service-error" aria-live="polite"></p>
             </fieldset>
+
+            <!-- Shown when "Other" is picked; what they type is saved as the service -->
+            <div class="field" id="otherField" hidden>
+              <label for="otherService">Other: what do you need?</label>
+              <input type="text" id="otherService" name="otherService" maxlength="80" autocomplete="off" aria-describedby="other-error">
+              <p class="field-error" id="other-error" aria-live="polite"></p>
+            </div>
 
             <div class="field">
               <label for="jobDescription">Tell us about the job</label>
@@ -122,7 +129,14 @@
             </div>
 
             <div class="field">
-              <label for="zip">ZIP code where the work is</label>
+              <label for="street">Street address where the work is</label>
+              <input type="text" id="street" name="street" autocomplete="street-address" required aria-describedby="street-hint street-error">
+              <p class="hint" id="street-hint">Prefer not to share the house number yet? Just the street is fine.</p>
+              <p class="field-error" id="street-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="zip">ZIP code</label>
               <input class="zip-input" type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required aria-describedby="zip-error">
               <p class="field-error" id="zip-error" aria-live="polite"></p>
             </div>
@@ -169,13 +183,6 @@
                   <option>Just planning ahead / flexible</option>
                   <option>Recurring / ongoing service</option>
                 </select>
-                <p class="field-error" aria-live="polite"></p>
-              </div>
-
-              <div class="field">
-                <label for="street">Street</label>
-                <input type="text" id="street" name="street" autocomplete="street-address">
-                <p class="hint">Feel free to leave off the house number for now.</p>
                 <p class="field-error" aria-live="polite"></p>
               </div>
 
