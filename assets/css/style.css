@@ -443,6 +443,7 @@ img { max-width: 100%; display: block; }
 .job-pair figure { margin: 0; position: relative; }
 .job-pair img { width: 100%; height: auto; border-radius: 12px; }
 .job-pair figcaption,
+.job-single figcaption,
 .photo-tag {
   position: absolute;
   left: 12px;
@@ -457,8 +458,52 @@ img { max-width: 100%; display: block; }
 /* One card photo split down the middle: before on the left, after on the right */
 .card-split { position: relative; }
 .photo-tag-after { left: calc(50% + 12px); }
+/* Before, during and after */
+.job-three { grid-template-columns: 1fr 1fr 1fr; }
+/* A single photo of a job, with its text beside it */
+.job-single { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); align-items: center; }
+.job-single figure { margin: 0; position: relative; }
+.job-single img { display: block; width: 100%; height: auto; border-radius: 12px; }
+/* Jobs grouped by type of work. Each group opens and closes. */
+.job-group { background: var(--rag-white); border: 1px solid var(--border); border-radius: 12px; scroll-margin-top: 96px; }
+.job-group + .job-group { margin-top: var(--space-md); }
+.job-group summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-md);
+  border-radius: 12px;
+  background: var(--rag-white);
+  cursor: pointer;
+  list-style: none;
+}
+.job-group summary::-webkit-details-marker { display: none; }
+.job-group summary:hover { background: var(--rag-forest-10); }
+.job-group summary:focus-visible { outline: 3px solid var(--rag-forest); outline-offset: 2px; }
+.job-group summary img { width: 150px; height: auto; border-radius: 8px; }
+.job-group summary h2 { margin: 0; }
+.job-group-name { flex: 1; min-width: 0; }
+.job-toggle {
+  flex: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--rag-forest);
+  color: var(--rag-white);
+  font-weight: 600;
+}
+.job-group .when-open, .job-group[open] .when-closed { display: none; }
+.job-group[open] .when-open { display: inline; }
+/* While open, the button stays in reach below the site header. The cover is hidden so no photo shows twice. */
+.job-group[open] summary { position: sticky; top: var(--header-h, 72px); z-index: 10; border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0; }
+.job-group[open] summary img { display: none; }
+.job-group-body { padding: var(--space-lg) var(--space-md) var(--space-md); }
+.job-more { margin: var(--space-lg) 0 0; }
 @media (max-width: 560px) {
-  .job-pair { grid-template-columns: 1fr; }
+  .job-pair, .job-three, .job-single { grid-template-columns: 1fr; }
+  .job-group summary { gap: 12px; padding: 12px; }
+  .job-group summary img { width: 84px; }
+  .job-group summary h2 { font-size: 1.15rem; }
+  .job-toggle { padding: 8px 12px; font-size: 15px; }
 }
 
 /* ---------- Forms ---------- */

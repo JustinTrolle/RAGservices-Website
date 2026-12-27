@@ -34,6 +34,40 @@
     });
   }
 
+  /* ---------- Before & After: photo groups that open and close ---------- */
+  var groups = document.querySelectorAll(".job-group");
+
+  if (groups.length) {
+    var header = document.querySelector(".site-header");
+
+    var setHeaderHeight = function () {
+      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    };
+
+    // A link such as before-after.html#gutters opens that group
+    var openFromAddress = function () {
+      var group = document.getElementById(window.location.hash.slice(1));
+      if (group && group.classList.contains("job-group")) {
+        group.open = true;
+        group.scrollIntoView();
+      }
+    };
+
+    for (var g = 0; g < groups.length; g++) {
+      // Closing a long group from partway down returns to its button
+      groups[g].addEventListener("toggle", function () {
+        if (!this.open && this.getBoundingClientRect().top < header.offsetHeight) {
+          this.scrollIntoView();
+        }
+      });
+    }
+
+    setHeaderHeight();
+    window.addEventListener("resize", setHeaderHeight);
+    window.addEventListener("hashchange", openFromAddress);
+    openFromAddress();
+  }
+
   /* ---------- Current year in the footer ---------- */
   var years = document.querySelectorAll(".js-year");
   for (var i = 0; i < years.length; i++) {
