@@ -481,7 +481,6 @@ img { max-width: 100%; display: block; }
 .job-group summary img { width: 150px; height: auto; border-radius: 8px; }
 .job-group summary h2 { margin: 0; }
 .job-group-name { flex: 1; min-width: 0; }
-.job-count { color: var(--rag-gray); }
 .job-toggle {
   flex: none;
   padding: 10px 18px;

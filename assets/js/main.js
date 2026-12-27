@@ -54,9 +54,6 @@
     };
 
     for (var g = 0; g < groups.length; g++) {
-      var count = groups[g].querySelectorAll(".job").length;
-      groups[g].querySelector(".job-count").textContent = count + (count === 1 ? " job" : " jobs");
-
       // Closing a long group from partway down returns to its button
       groups[g].addEventListener("toggle", function () {
         if (!this.open && this.getBoundingClientRect().top < header.offsetHeight) {
