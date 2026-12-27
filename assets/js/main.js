@@ -34,6 +34,50 @@
     });
   }
 
+  /* ---------- Before & After: show one type of work at a time ---------- */
+  var filter = document.querySelector(".job-filter");
+
+  if (filter) {
+    var links = filter.querySelectorAll("a");
+    var groups = document.querySelectorAll(".job-group");
+
+    var showGroup = function (id) {
+      var i;
+      for (i = 0; i < groups.length; i++) {
+        groups[i].hidden = id !== "all" && groups[i].id !== id;
+      }
+      for (i = 0; i < links.length; i++) {
+        if (links[i].hash === "#" + id) {
+          links[i].setAttribute("aria-current", "true");
+        } else {
+          links[i].removeAttribute("aria-current");
+        }
+      }
+    };
+
+    // A link such as before-after.html#gutters opens on that type of work
+    var showFromAddress = function () {
+      for (var i = 0; i < groups.length; i++) {
+        if ("#" + groups[i].id === window.location.hash) {
+          showGroup(groups[i].id);
+          return;
+        }
+      }
+      showGroup("all");
+    };
+
+    filter.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        e.preventDefault();
+        showGroup(e.target.hash.slice(1));
+        window.history.replaceState(null, "", e.target.hash);
+      }
+    });
+
+    window.addEventListener("hashchange", showFromAddress);
+    showFromAddress();
+  }
+
   /* ---------- Current year in the footer ---------- */
   var years = document.querySelectorAll(".js-year");
   for (var i = 0; i < years.length; i++) {
