@@ -458,6 +458,8 @@ img { max-width: 100%; display: block; }
 /* One card photo split down the middle: before on the left, after on the right */
 .card-split { position: relative; }
 .photo-tag-after { left: calc(50% + 12px); }
+/* Before, during and after */
+.job-three { grid-template-columns: 1fr 1fr 1fr; }
 /* A single photo of a job, with its text beside it */
 .job-single { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); align-items: center; }
 .job-single figure { margin: 0; position: relative; }
@@ -497,7 +499,7 @@ img { max-width: 100%; display: block; }
 .job-group-body { padding: var(--space-lg) var(--space-md) var(--space-md); }
 .job-more { margin: var(--space-lg) 0 0; }
 @media (max-width: 560px) {
-  .job-pair, .job-single { grid-template-columns: 1fr; }
+  .job-pair, .job-three, .job-single { grid-template-columns: 1fr; }
   .job-group summary { gap: 12px; padding: 12px; }
   .job-group summary img { width: 84px; }
   .job-group summary h2 { font-size: 1.15rem; }
