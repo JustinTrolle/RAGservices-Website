@@ -34,48 +34,41 @@
     });
   }
 
-  /* ---------- Before & After: show one type of work at a time ---------- */
-  var filter = document.querySelector(".job-filter");
+  /* ---------- Before & After: photo groups that open and close ---------- */
+  var groups = document.querySelectorAll(".job-group");
 
-  if (filter) {
-    var links = filter.querySelectorAll("a");
-    var groups = document.querySelectorAll(".job-group");
+  if (groups.length) {
+    var header = document.querySelector(".site-header");
 
-    var showGroup = function (id) {
-      var i;
-      for (i = 0; i < groups.length; i++) {
-        groups[i].hidden = id !== "all" && groups[i].id !== id;
-      }
-      for (i = 0; i < links.length; i++) {
-        if (links[i].hash === "#" + id) {
-          links[i].setAttribute("aria-current", "true");
-        } else {
-          links[i].removeAttribute("aria-current");
-        }
+    var setHeaderHeight = function () {
+      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    };
+
+    // A link such as before-after.html#gutters opens that group
+    var openFromAddress = function () {
+      var group = document.getElementById(window.location.hash.slice(1));
+      if (group && group.classList.contains("job-group")) {
+        group.open = true;
+        group.scrollIntoView();
       }
     };
 
-    // A link such as before-after.html#gutters opens on that type of work
-    var showFromAddress = function () {
-      for (var i = 0; i < groups.length; i++) {
-        if ("#" + groups[i].id === window.location.hash) {
-          showGroup(groups[i].id);
-          return;
+    for (var g = 0; g < groups.length; g++) {
+      var count = groups[g].querySelectorAll(".job").length;
+      groups[g].querySelector(".job-count").textContent = count + (count === 1 ? " job" : " jobs");
+
+      // Closing a long group from partway down returns to its button
+      groups[g].addEventListener("toggle", function () {
+        if (!this.open && this.getBoundingClientRect().top < header.offsetHeight) {
+          this.scrollIntoView();
         }
-      }
-      showGroup("all");
-    };
+      });
+    }
 
-    filter.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        e.preventDefault();
-        showGroup(e.target.hash.slice(1));
-        window.history.replaceState(null, "", e.target.hash);
-      }
-    });
-
-    window.addEventListener("hashchange", showFromAddress);
-    showFromAddress();
+    setHeaderHeight();
+    window.addEventListener("resize", setHeaderHeight);
+    window.addEventListener("hashchange", openFromAddress);
+    openFromAddress();
   }
 
   /* ---------- Current year in the footer ---------- */

@@ -61,32 +61,26 @@
     <div class="container">
       <p class="eyebrow on-dark">Before &amp; After</p>
       <h1>Real jobs, real photos</h1>
-      <p>Jobs our crew has done for neighbors around here. Pick a type of work to see just those photos.</p>
+      <p>Jobs our crew has done for neighbors around here. Pick a type of work to open its photos.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
 
-      <!-- Photos are grouped by type of work.
-           To add a job, copy an <article class="job"> block into the matching <section class="job-group">.
-           To add a type of work, copy a whole section, give it a new id, and add a link to it in the list below. -->
-      <nav class="job-filter" aria-label="Photos by type of work">
-        <a href="#all" aria-current="true">All photos</a>
-        <a href="#yard-cleanup">Yard Cleanup</a>
-        <a href="#garden-beds">Mulch &amp; Garden Beds</a>
-        <a href="#hauling">Hauling &amp; Junk Removal</a>
-        <a href="#gutters">Gutter Cleaning</a>
-        <a href="#mowing">Mowing &amp; Trimming</a>
-        <a href="#odd-jobs">Odd Jobs</a>
-      </nav>
-
-      <section class="job-group" id="yard-cleanup" aria-labelledby="yard-cleanup-title">
-        <div class="job-group-head">
-          <h2 id="yard-cleanup-title">Yard Cleanup</h2>
-          <a href="yard-cleanup.html">More about yard cleanup</a>
-        </div>
-
+      <!-- Photos are grouped by type of work. Each group opens and closes.
+           To add a job, copy an <article class="job"> block into the matching <details class="job-group">.
+           The number of jobs on each button is counted automatically. -->
+      <details class="job-group" id="yard-cleanup">
+        <summary>
+          <img src="assets/img/photos/cover-yard-cleanup.webp" alt="" width="360" height="270">
+          <span class="job-group-name">
+            <h2>Yard Cleanup</h2>
+            <span class="job-count"></span>
+          </span>
+          <span class="job-toggle"><span class="when-closed">See photos</span><span class="when-open">Close</span></span>
+        </summary>
+        <div class="job-group-body">
         <article class="job" id="job-weeds">
           <h3>Weedy backyard, cleaned up</h3>
           <p>The weeds along the fence had taken over. Now you can see the whole yard.</p>
@@ -116,14 +110,20 @@
             </figure>
           </div>
         </article>
-      </section>
-
-      <section class="job-group" id="garden-beds" aria-labelledby="garden-beds-title">
-        <div class="job-group-head">
-          <h2 id="garden-beds-title">Mulch &amp; Garden Beds</h2>
-          <a href="garden-beds.html">More about garden beds</a>
+        <p class="job-more"><a href="yard-cleanup.html">More about yard cleanup</a></p>
         </div>
+      </details>
 
+      <details class="job-group" id="garden-beds">
+        <summary>
+          <img src="assets/img/photos/cover-garden-beds.webp" alt="" width="360" height="270">
+          <span class="job-group-name">
+            <h2>Mulch &amp; Garden Beds</h2>
+            <span class="job-count"></span>
+          </span>
+          <span class="job-toggle"><span class="when-closed">See photos</span><span class="when-open">Close</span></span>
+        </summary>
+        <div class="job-group-body">
         <article class="job" id="job-border">
           <h3>New border for a flower bed</h3>
           <p>The thin metal edging came out, and a red block border went in around the bed.</p>
@@ -153,14 +153,20 @@
             </figure>
           </div>
         </article>
-      </section>
-
-      <section class="job-group" id="hauling" aria-labelledby="hauling-title">
-        <div class="job-group-head">
-          <h2 id="hauling-title">Hauling &amp; Junk Removal</h2>
-          <a href="junk-removal.html">More about junk removal</a>
+        <p class="job-more"><a href="garden-beds.html">More about garden beds</a></p>
         </div>
+      </details>
 
+      <details class="job-group" id="hauling">
+        <summary>
+          <img src="assets/img/photos/cover-hauling.webp" alt="" width="360" height="270">
+          <span class="job-group-name">
+            <h2>Hauling &amp; Junk Removal</h2>
+            <span class="job-count"></span>
+          </span>
+          <span class="job-toggle"><span class="when-closed">See photos</span><span class="when-open">Close</span></span>
+        </summary>
+        <div class="job-group-body">
         <article class="job" id="job-slab">
           <h3>Old concrete slab, gone</h3>
           <p>We broke up a cracked slab, hauled it off, and left the ground clear.</p>
@@ -186,14 +192,20 @@
             <p>Two of our crew with a truckload of tall metal shelving.</p>
           </div>
         </article>
-      </section>
-
-      <section class="job-group" id="gutters" aria-labelledby="gutters-title">
-        <div class="job-group-head">
-          <h2 id="gutters-title">Gutter Cleaning</h2>
-          <a href="gutter-cleaning.html">More about gutter cleaning</a>
+        <p class="job-more"><a href="junk-removal.html">More about junk removal</a></p>
         </div>
+      </details>
 
+      <details class="job-group" id="gutters">
+        <summary>
+          <img src="assets/img/photos/cover-gutters.webp" alt="" width="360" height="270">
+          <span class="job-group-name">
+            <h2>Gutter Cleaning</h2>
+            <span class="job-count"></span>
+          </span>
+          <span class="job-toggle"><span class="when-closed">See photos</span><span class="when-open">Close</span></span>
+        </summary>
+        <div class="job-group-body">
         <article class="job" id="job-gutters">
           <h3>Packed gutter, cleared out</h3>
           <p>Full of leaves one minute, ready for the next rain the next.</p>
@@ -208,14 +220,20 @@
             </figure>
           </div>
         </article>
-      </section>
-
-      <section class="job-group" id="mowing" aria-labelledby="mowing-title">
-        <div class="job-group-head">
-          <h2 id="mowing-title">Mowing &amp; Trimming</h2>
-          <a href="lawn-mowing.html">More about lawn mowing</a>
+        <p class="job-more"><a href="gutter-cleaning.html">More about gutter cleaning</a></p>
         </div>
+      </details>
 
+      <details class="job-group" id="mowing">
+        <summary>
+          <img src="assets/img/photos/cover-mowing.webp" alt="" width="360" height="270">
+          <span class="job-group-name">
+            <h2>Mowing &amp; Trimming</h2>
+            <span class="job-count"></span>
+          </span>
+          <span class="job-toggle"><span class="when-closed">See photos</span><span class="when-open">Close</span></span>
+        </summary>
+        <div class="job-group-body">
         <article class="job job-single" id="job-stripes">
           <figure>
             <img src="assets/img/photos/striped-lawn.webp" alt="A freshly mowed lawn with neat stripes" width="1000" height="750" loading="lazy">
@@ -226,14 +244,20 @@
             <p>Mowed in clean, even lines from end to end.</p>
           </div>
         </article>
-      </section>
-
-      <section class="job-group" id="odd-jobs" aria-labelledby="odd-jobs-title">
-        <div class="job-group-head">
-          <h2 id="odd-jobs-title">Odd Jobs</h2>
-          <a href="odd-jobs.html">More about odd jobs</a>
+        <p class="job-more"><a href="lawn-mowing.html">More about lawn mowing</a></p>
         </div>
+      </details>
 
+      <details class="job-group" id="odd-jobs">
+        <summary>
+          <img src="assets/img/photos/cover-odd-jobs.webp" alt="" width="360" height="270">
+          <span class="job-group-name">
+            <h2>Odd Jobs</h2>
+            <span class="job-count"></span>
+          </span>
+          <span class="job-toggle"><span class="when-closed">See photos</span><span class="when-open">Close</span></span>
+        </summary>
+        <div class="job-group-body">
         <article class="job" id="job-porch">
           <h3>Worn porch floor, refinished</h3>
           <p>From dry, gray boards to a warm finish.</p>
@@ -248,7 +272,9 @@
             </figure>
           </div>
         </article>
-      </section>
+        <p class="job-more"><a href="odd-jobs.html">More about odd jobs</a></p>
+        </div>
+      </details>
 
       <div class="btn-row" style="margin-top:40px;">
         <a class="btn btn-primary" href="quote.html">Get a free estimate</a>
