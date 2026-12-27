@@ -61,7 +61,7 @@
     <div class="container">
       <p class="eyebrow on-dark">Landscaping &middot; Yard Work &middot; Odd Jobs</p>
       <h1>Get a free quote</h1>
-      <p>Tell us a little about the job and we&rsquo;ll get back to you with a fair price. No pressure, and no charge to ask.</p>
+      <p>A few quick questions, then we&rsquo;ll get back to you with a fair price. No charge to ask.</p>
     </div>
   </section>
 
@@ -70,179 +70,142 @@
       <div class="with-aside">
 
         <div>
-          <!-- ===== THE FORM ===== -->
-          <form id="quoteForm" novalidate>
+          <!-- ===== THE FORM =====
+               Customers see five short questions. Everything else is optional and tucked
+               under "Add more details". Staff use quote.html?team, which opens the full form
+               with the "Prepared by" box. -->
+          <p class="call-strip">
+            Rather talk? <a href="tel:+17193676637">Call</a> or <a href="sms:+17193676637">text</a> (719) 367-6637.
+          </p>
 
-            <div class="callout callout-tan">
-              <p>
-                Fields marked <span class="req" aria-hidden="true">*</span> help us give you an
-                accurate quote. The rest just helps us help you faster.
-              </p>
+          <form id="quoteForm" class="form-card quote-form" novalidate>
+
+            <div class="field team-only" hidden>
+              <label for="preparedBy">Prepared by (team member)</label>
+              <input type="text" id="preparedBy" name="preparedBy" autocomplete="off">
+              <p class="hint">For requests you are filling out on a client&rsquo;s behalf.</p>
             </div>
 
-            <!-- Live status / error messages -->
-            <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            <!-- The value is what the dashboard shows; the text is what the customer sees -->
+            <fieldset class="field" aria-describedby="service-error">
+              <legend>What do you need done?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="serviceType" value="Mowing" required><span>Mowing</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Yard cleanup / leaf removal"><span>Yard cleanup / leaves</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Weeding &amp; bed maintenance"><span>Weeding &amp; beds</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Trimming &amp; pruning"><span>Trimming &amp; pruning</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Mulching / planting"><span>Mulching / planting</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Gutter cleaning"><span>Gutter cleaning</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Hauling / junk removal"><span>Hauling / junk</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Light repairs / odd jobs"><span>Repairs / odd jobs</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Snow removal"><span>Snow removal</span></label>
+                <label class="chip"><input type="radio" name="serviceType" value="Other or job combination (describe below)"><span>Something else, or a mix</span></label>
+              </div>
+              <p class="field-error" id="service-error" aria-live="polite"></p>
+            </fieldset>
 
-            <!-- ===== CONTACT ===== -->
-            <section class="form-section">
-              <h2>Your contact info</h2>
-              <p class="sub">So we know who to reach and how.</p>
+            <div class="field">
+              <label for="jobDescription">Tell us about the job</label>
+              <p class="hint" id="job-hint">A sentence or two is plenty.</p>
+              <textarea id="jobDescription" name="jobDescription" rows="3" required aria-describedby="job-hint job-error"></textarea>
+              <p class="field-error" id="job-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <button class="drop" id="dropZone" type="button">
+                <strong>Add photos <span class="optional">(optional)</span></strong>
+                <span class="drop-hint">Often the quickest way to show us the job.</span>
+              </button>
+              <input class="file-input" type="file" id="fileInput" accept="image/*" multiple aria-label="Photos of the job" tabindex="-1">
+              <div class="thumbs" id="thumbs"></div>
+              <p class="field-error" id="photo-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="zip">ZIP code where the work is</label>
+              <input class="zip-input" type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required aria-describedby="zip-error">
+              <p class="field-error" id="zip-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field">
+              <legend>How should we send your quote?</legend>
+              <div class="chips chips-even">
+                <label class="chip"><input type="radio" name="preferredContact" value="Text message" checked><span>Text</span></label>
+                <label class="chip"><input type="radio" name="preferredContact" value="Phone call"><span>Call</span></label>
+                <label class="chip"><input type="radio" name="preferredContact" value="Email"><span>Email</span></label>
+              </div>
+            </fieldset>
+
+            <!-- quote.js shows whichever of these two matches the choice above -->
+            <div class="field" id="phoneField">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error">
+              <p class="field-error" id="phone-error" aria-live="polite"></p>
+            </div>
+            <div class="field" id="emailField" hidden>
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+            </div>
+
+            <!-- ===== OPTIONAL EXTRAS ===== -->
+            <details class="more" id="moreDetails">
+              <summary>Add more details <span class="optional">(optional)</span></summary>
 
               <div class="field">
-                <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="name" name="name" autocomplete="name" required>
-                <p class="field-error" aria-live="polite"></p>
-              </div>
-
-              <div class="row">
-                <div class="field">
-                  <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
-                  <input type="tel" id="phone" name="phone" autocomplete="tel" required>
-                  <p class="field-error" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                  <label for="email">Email</label>
-                  <input type="email" id="email" name="email" autocomplete="email">
-                  <p class="field-error" aria-live="polite"></p>
-                </div>
-              </div>
-
-              <div class="row">
-                <div class="field">
-                  <label for="preferredContact">Preferred way to reach you</label>
-                  <select id="preferredContact" name="preferredContact">
-                    <option value="">No preference</option>
-                    <option>Phone call</option>
-                    <option>Text message</option>
-                    <option>Email</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="bestTime">Best time to reach you</label>
-                  <input type="text" id="bestTime" name="bestTime" placeholder="e.g. weekday mornings">
-                </div>
-              </div>
-            </section>
-
-            <!-- ===== LOCATION ===== -->
-            <section class="form-section">
-              <h2>Where&rsquo;s the job?</h2>
-              <p class="sub">The address where the work will happen.</p>
-
-              <div class="callout callout-tan">
-                <p>
-                  Rather not share your exact location for security reasons? No problem &mdash;
-                  just leave out the street number. The street and city are enough for us to
-                  get you a quote.
-                </p>
-              </div>
-
-              <div class="field">
-                <label for="street">Street address <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="street" name="street" autocomplete="street-address" required>
-                <p class="field-error" aria-live="polite"></p>
-              </div>
-
-              <div class="row">
-                <div class="field">
-                  <label for="city">City <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="city" name="city" autocomplete="address-level2" required>
-                  <p class="field-error" aria-live="polite"></p>
-                </div>
-                <div class="field narrow-sm">
-                  <label for="state">State</label>
-                  <input type="text" id="state" name="state" autocomplete="address-level1" placeholder="CO">
-                </div>
-                <div class="field narrow-md">
-                  <label for="zip">ZIP <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required>
-                  <p class="field-error" aria-live="polite"></p>
-                </div>
-              </div>
-            </section>
-
-            <!-- ===== THE JOB ===== -->
-            <section class="form-section">
-              <h2>About the job</h2>
-              <p class="sub">The more you tell us, the better the quote.</p>
-
-              <div class="field">
-                <label for="serviceType">What kind of work do you need? <span class="req" aria-hidden="true">*</span></label>
-                <select id="serviceType" name="serviceType" required>
-                  <option value="">Select a service&hellip;</option>
-                  <option>Mowing</option>
-                  <option>Yard cleanup / leaf removal</option>
-                  <option>Weeding &amp; bed maintenance</option>
-                  <option>Trimming &amp; pruning</option>
-                  <option>Mulching / planting</option>
-                  <option>Gutter cleaning</option>
-                  <option>Hauling / junk removal</option>
-                  <option>Light repairs / odd jobs</option>
-                  <option>Snow removal</option>
-                  <option>Other or job combination (describe below)</option>
+                <label for="timeline">How soon do you need it?</label>
+                <select id="timeline" name="timeline">
+                  <option value="">Not sure yet</option>
+                  <option>As soon as possible</option>
+                  <option>This week</option>
+                  <option>Within two weeks</option>
+                  <option>This month</option>
+                  <option>Just planning ahead / flexible</option>
+                  <option>Recurring / ongoing service</option>
                 </select>
                 <p class="field-error" aria-live="polite"></p>
               </div>
 
-              <div class="row">
-                <div class="field">
-                  <label for="yardSize">Property / yard size</label>
-                  <select id="yardSize" name="yardSize">
-                    <option value="">Not sure</option>
-                    <option>Small (city lot / townhome)</option>
-                    <option>Medium (standard suburban yard)</option>
-                    <option>Large (half acre+)</option>
-                    <option>Very large (acre+)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="timeline">How soon do you need it done? <span class="req" aria-hidden="true">*</span></label>
-                  <select id="timeline" name="timeline" required>
-                    <option value="">Select&hellip;</option>
-                    <option>As soon as possible</option>
-                    <option>This week</option>
-                    <option>Within two weeks</option>
-                    <option>This month</option>
-                    <option>Just planning ahead / flexible</option>
-                    <option>Recurring / ongoing service</option>
-                  </select>
-                  <p class="field-error" aria-live="polite"></p>
-                </div>
+              <div class="field">
+                <label for="street">Street</label>
+                <input type="text" id="street" name="street" autocomplete="street-address">
+                <p class="hint">Feel free to leave off the house number for now.</p>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" autocomplete="address-level2">
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="yardSize">Yard size</label>
+                <select id="yardSize" name="yardSize">
+                  <option value="">Not sure</option>
+                  <option>Small (city lot / townhome)</option>
+                  <option>Medium (standard suburban yard)</option>
+                  <option>Large (half acre+)</option>
+                  <option>Very large (acre+)</option>
+                </select>
               </div>
 
               <div class="field">
                 <label for="yardDetails">Anything about the yard we should know?</label>
-                <input type="text" id="yardDetails" name="yardDetails"
-                       placeholder="e.g. steep slope, dog in the yard, locked gate, overgrown">
+                <input type="text" id="yardDetails" name="yardDetails">
+                <p class="hint">A slope, a dog, a locked gate.</p>
               </div>
 
               <div class="field">
-                <label for="jobDescription">Describe the job <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="jobDescription" name="jobDescription" required
-                          placeholder="Tell us what you&rsquo;re hoping to get done."></textarea>
-                <p class="field-error" aria-live="polite"></p>
+                <label for="bestTime">Best time to reach you</label>
+                <input type="text" id="bestTime" name="bestTime">
               </div>
-            </section>
-
-            <!-- ===== PHOTOS ===== -->
-            <section class="form-section">
-              <h2>Add photos</h2>
-              <p class="sub">A few pictures help us quote accurately without a visit. Snap them right from your phone.</p>
-
-              <div class="drop" id="dropZone" role="button" tabindex="0"
-                   aria-describedby="drop-hint" aria-label="Add photos">
-                <strong>Tap or click to add photos</strong>
-                <span id="drop-hint">From your camera or your computer &mdash; JPG or PNG, up to 10 photos</span>
-              </div>
-
-              <input class="file-input" type="file" id="fileInput" accept="image/*" multiple capture="environment">
-              <div class="thumbs" id="thumbs"></div>
-            </section>
-
-            <!-- ===== REFERRAL ===== -->
-            <section class="form-section">
-              <h2>One last thing</h2>
-              <p class="sub">Optional &mdash; but we&rsquo;d love to know.</p>
 
               <div class="field">
                 <label for="referral">How did you hear about us?</label>
@@ -256,34 +219,27 @@
                   <option>Other</option>
                 </select>
               </div>
-            </section>
-
-            <!-- ===== OFFICE USE ONLY ===== -->
-            <details class="office">
-              <summary>Office use only</summary>
-              <div class="field" style="margin-top:16px;">
-                <label for="preparedBy">Prepared by (contractor name)</label>
-                <input type="text" id="preparedBy" name="preparedBy" placeholder="Leave blank if completed by the client">
-                <p class="hint">If a team member filled this out on a client&rsquo;s behalf, enter your name here.</p>
-              </div>
             </details>
 
-            <!-- Honeypot: hidden from people, catches spam bots -->
+            <!-- Honeypot: hidden from people, catches spam bots. The name must not be
+                 something a browser autofills (it was "company"), or real requests vanish. -->
             <div class="hp" aria-hidden="true">
-              <label for="company">Company</label>
-              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+              <label for="hpCheck">Leave this empty</label>
+              <input type="text" id="hpCheck" name="hpCheck" tabindex="-1" autocomplete="new-password">
             </div>
 
-            <button class="btn btn-primary" type="submit" id="submitBtn" style="width:100%; padding:15px 30px; font-size:16px;">
-              Send my free quote request
-            </button>
+            <!-- Live status / error messages, next to the button so they are seen -->
+            <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
 
-            <p style="font-size:14px; color:var(--rag-gray); margin:16px 0 0;">
-              We use your details to get back to you about this job and nothing else.
-              No card or payment information is ever collected on this site.
+            <button class="btn btn-primary btn-submit" type="submit" id="submitBtn">Get my free quote</button>
+
+            <p class="form-note">
+              Free, with no obligation. We only use your details to get back to you about this
+              job, and we never ask for card numbers here.
             </p>
-
           </form>
+
+          <p class="team-link" id="teamLink">Team member? <a href="quote.html?team">Open the full form</a></p>
 
           <!-- ===== SUCCESS PANEL (replaces the form once sent) ===== -->
           <div class="success-panel" id="successPanel" hidden tabindex="-1">
@@ -294,6 +250,10 @@
             <p>
               Your request is in. A friendly face from Rent a Grandson will reach out soon
               with your free quote. Talk to you shortly!
+            </p>
+            <p id="photoNote" hidden>
+              Your photos didn&rsquo;t all come through. If you can, text them to
+              <a href="sms:+17193676637">(719) 367-6637</a>.
             </p>
             <div class="btn-row" style="justify-content:center;">
               <a class="btn btn-outline" href="index.html">Back to the homepage</a>

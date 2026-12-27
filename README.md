@@ -71,8 +71,16 @@ price list you've approved. Read them over and adjust before the site goes publi
 
 ## How the quote form works
 
-The form is the one carried over from `RAG-Get-a-Quote`, with the same fields and the
-same destination — so anything already reading `rag_jobs` keeps working untouched.
+Customers answer five short questions (service, a sentence about the job, ZIP, name, and a
+phone number or email). Everything else is optional, under "Add more details". Fewer
+questions means more finished requests, so think twice before making another one required.
+
+- `quote.html?team` opens the full form for staff, with the "Prepared by" box.
+- `quote.html?service=gutters` picks the service for the customer. The service pages link
+  this way; the list is `SERVICE_LINKS` in `assets/js/quote.js`.
+- City and state are filled in from the ZIP. Fields a customer skips are saved as empty.
+
+The rows land in the same `rag_jobs` columns as before.
 
 On submit it:
 
