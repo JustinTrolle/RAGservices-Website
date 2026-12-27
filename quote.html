@@ -72,19 +72,13 @@
         <div>
           <!-- ===== THE FORM =====
                Customers see six short questions. Everything else is optional and tucked
-               under "Add more details". Staff use quote.html?team, which opens the full form
-               with the "Prepared by" box. -->
+               under "Add more details". Staff open the small "Office" line at the bottom for the
+               "Prepared by" box; quote.html?team opens every field at once. -->
           <p class="call-strip">
             Rather talk? <a href="tel:+17193676637">Call</a> or <a href="sms:+17193676637">text</a> (719) 367-6637.
           </p>
 
           <form id="quoteForm" class="form-card quote-form" novalidate>
-
-            <div class="field team-only" hidden>
-              <label for="preparedBy">Prepared by (team member)</label>
-              <input type="text" id="preparedBy" name="preparedBy" autocomplete="off">
-              <p class="hint">For requests you are filling out on a client&rsquo;s behalf.</p>
-            </div>
 
             <!-- The value is what the dashboard shows; the text is what the customer sees -->
             <fieldset class="field" aria-describedby="service-error">
@@ -246,9 +240,17 @@
               Free, with no obligation. We only use your details to get back to you about this
               job, and we never ask for card numbers here.
             </p>
+
+            <!-- For the team, kept quiet on purpose so customers pass it by -->
+            <details class="office" id="office">
+              <summary>Office</summary>
+              <div class="field">
+                <label for="preparedBy">Prepared by</label>
+                <input type="text" id="preparedBy" name="preparedBy" autocomplete="off">
+              </div>
+            </details>
           </form>
 
-          <p class="team-link" id="teamLink">Team member? <a href="quote.html?team">Open the full form</a></p>
 
           <!-- ===== SUCCESS PANEL (replaces the form once sent) ===== -->
           <div class="success-panel" id="successPanel" hidden tabindex="-1">

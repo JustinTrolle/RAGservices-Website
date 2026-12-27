@@ -638,7 +638,10 @@ img { max-width: 100%; display: block; }
 
 .btn-submit { width: 100%; padding: 15px 30px; font-size: 17px; }
 .form-note { font-size: 14px; color: var(--rag-gray); margin: 14px 0 0; }
-.team-link { font-size: 14px; color: var(--rag-gray); text-align: center; margin: 16px 0 0; }
+.office { margin-top: 18px; }
+.office summary { display: table; margin-left: auto; padding: 6px 0; font-size: 12px; color: var(--rag-gray); cursor: pointer; list-style: none; }
+.office summary::-webkit-details-marker { display: none; }
+.office .field { margin: 6px 0 0; }
 .call-strip { display: none; margin: 0 0 16px; }
 
 /* Success panel replaces the form once the request is in */
