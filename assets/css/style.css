@@ -558,19 +558,6 @@ img { max-width: 100%; display: block; }
 .row .field.narrow-sm { max-width: 120px; }
 .row .field.narrow-md { max-width: 140px; }
 
-/* Form sections (Contact / Location / The Job / Photos) */
-.form-section {
-  background: var(--rag-white);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--rag-moss);
-  border-radius: 12px;
-  padding: 28px;
-  margin-bottom: 20px;
-}
-.form-section h2 { font-size: 1.4rem; font-weight: 600; margin: 0 0 4px; }
-.form-section .sub { font-size: 14px; color: var(--rag-gray); margin: 0 0 20px; }
-.form-section .field:last-child { margin-bottom: 0; }
-
 /* Photo upload */
 .drop {
   border: 2px dashed var(--rag-sage);
@@ -610,28 +597,49 @@ img { max-width: 100%; display: block; }
 }
 .thumb button:hover { background: var(--rag-pine); }
 
-/* Office use only */
-.office {
-  background: var(--rag-tan-30);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0 18px;
-  margin-bottom: 20px;
+/* Quote form */
+.quote-form { border-top: 4px solid var(--rag-moss); }
+.quote-form fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+.quote-form legend { font-weight: 600; font-size: 15px; color: var(--rag-pine); padding: 0; margin-bottom: 8px; }
+.quote-form textarea { min-height: 92px; }
+.quote-form .hint { margin: 0 0 6px; font-size: 14px; }
+.quote-form input + .hint { margin: 5px 0 0; }
+.quote-form .zip-input { max-width: 160px; }
+.quote-form [hidden] { display: none; }
+.optional { font-weight: 400; color: var(--rag-gray); }
+
+/* Tap-to-choose buttons (radio buttons underneath) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.field .chip { position: relative; margin: 0; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--rag-white);
+  color: var(--rag-charcoal);
+  text-align: center;
+  line-height: 1.25;
 }
-.office summary {
-  cursor: pointer;
-  padding: 14px 0;
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--rag-gray);
-  list-style: none;
-}
-.office summary::-webkit-details-marker { display: none; }
-.office summary::before { content: "\25B8 "; color: var(--rag-moss); }
-.office[open] summary::before { content: "\25BE "; }
-.office[open] { padding-bottom: 18px; }
+.chip input:hover + span { border-color: var(--rag-moss); }
+.chip input:checked + span { background: var(--rag-forest); border-color: var(--rag-forest); color: var(--rag-white); }
+.chip input:focus-visible + span { outline: 3px solid var(--rag-sage); outline-offset: 2px; }
+.chip input[aria-invalid="true"] + span { border-color: #A6462F; }
+.chips-even .chip { flex: 1; }
+
+.quote-form .drop { width: 100%; padding: 16px; font: inherit; }
+.quote-form .drop .optional { display: inline; font-size: inherit; }
+
+.more { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.more summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--rag-forest); }
+.more[open] summary { margin-bottom: 6px; }
+
+.btn-submit { width: 100%; padding: 15px 30px; font-size: 17px; }
+.form-note { font-size: 14px; color: var(--rag-gray); margin: 14px 0 0; }
+.team-link { font-size: 14px; color: var(--rag-gray); text-align: center; margin: 16px 0 0; }
+.call-strip { display: none; margin: 0 0 16px; }
 
 /* Success panel replaces the form once the request is in */
 .success-panel {
@@ -744,7 +752,7 @@ img { max-width: 100%; display: block; }
   .hero .container { padding-top: 60px; padding-bottom: 60px; }
   .section { padding: var(--space-xl) 0; }
   .form-card { padding: 24px 20px; }
-  .form-section { padding: 22px 18px; }
+  .call-strip { display: block; }
 }
 
 @media (max-width: 560px) {
