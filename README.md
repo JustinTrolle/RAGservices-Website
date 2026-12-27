@@ -76,7 +76,8 @@ name, and a phone number or email). Picking "Other" opens a box, and what they t
 saved as the service. Everything else is optional, under "Add more details". Fewer
 questions means more finished requests, so think twice before making another one required.
 
-- `quote.html?team` opens the full form for staff, with the "Prepared by" box.
+- Staff: the small "Office" line under the button opens the "Prepared by" box.
+  `quote.html?team` opens every field at once.
 - `quote.html?service=gutters` picks the service for the customer. The service pages link
   this way; the list is `SERVICE_LINKS` in `assets/js/quote.js`.
 - City and state are filled in from the ZIP. Fields a customer skips are saved as empty.

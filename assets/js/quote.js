@@ -103,11 +103,10 @@ var PHOTO_TIMEOUT_MS = 45000;
   /* ---------------- full form for the team: quote.html?team ---------------- */
 
   if (teamMode) {
-    form.querySelector(".team-only").hidden = false;
+    document.getElementById("office").open = true;
     var more = document.getElementById("moreDetails");
     more.open = true;
     more.querySelector("summary .optional").hidden = true;
-    document.getElementById("teamLink").hidden = true;
     ["city", "timeline"].forEach(function (name) {
       form.elements[name].required = true;
     });
@@ -465,7 +464,6 @@ var PHOTO_TIMEOUT_MS = 45000;
       })
       .then(function () {
         form.hidden = true;
-        document.getElementById("teamLink").hidden = true;
         document.getElementById("photoNote").hidden = !missedPhotos;
         hideStatus();
         successPanel.hidden = false;
